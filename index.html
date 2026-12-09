@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<picture class="scene">
+  <source media="(max-aspect-ratio: 9/10)" srcset="images/gate-mobile.jpg">
+  <img src="images/gate.jpg" data-i18n-alt="imageAlt" alt="">
+</picture>
+
+<header>
+  <div class="brand">Fun<span>Learn</span></div>
+  <nav>
+    <select id="lang" data-i18n-aria="language">
+      <option value="si">සිංහල</option>
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+    <button class="btn ghost" id="openLogin" data-i18n="login"></button>
+    <button class="btn primary" id="openRegister" data-i18n="register"></button>
+    <button class="btn ghost" id="openAccount" hidden></button>
+    <button class="btn primary" id="logout" data-i18n="logout" hidden></button>
+  </nav>
+</header>
+
+<main>
+  <h1 id="headline" data-i18n="headline"></h1>
+  <p id="tagline" data-i18n="tagline"></p>
+  <button class="btn primary big" id="enter" data-i18n="enter"></button>
+</main>
+
+<div id="toast" role="status" hidden></div>
+
+<dialog id="loginDlg" aria-labelledby="loginTitle">
+  <button class="close" type="button" data-close data-i18n-aria="close">×</button>
+  <h2 id="loginTitle" data-i18n="login"></h2>
+  <button class="btn google" type="button" data-google><b>G</b><span data-i18n="googleLogin"></span></button>
+  <div class="or" data-i18n="or"></div>
+  <form id="loginForm">
+    <label><span data-i18n="email"></span><input name="email" type="email" required autocomplete="email"></label>
+    <label><span data-i18n="password"></span><input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary wide" data-i18n="login"></button>
+  </form>
+  <p class="msg" role="alert"></p>
+  <button class="link" type="button" id="forgot" data-i18n="forgot"></button>
+  <button class="link" type="button" id="toRegister" data-i18n="noAccount"></button>
+</dialog>
+
+<dialog id="registerDlg" aria-labelledby="regTitle">
+  <button class="close" type="button" data-close data-i18n-aria="close">×</button>
+  <h2 id="regTitle" data-i18n="register"></h2>
+  <p class="note" id="completeNote" data-i18n="completeNote" hidden></p>
+  <div id="regGoogle">
+    <button class="btn google" type="button" data-google><b>G</b><span data-i18n="googleRegister"></span></button>
+    <div class="or" data-i18n="or"></div>
+  </div>
+  <form id="registerForm">
+    <label><span data-i18n="childName"></span><input name="child_name" required maxlength="100"></label>
+    <div class="row">
+      <label><span data-i18n="dob"></span><input name="date_of_birth" type="date" required></label>
+      <label class="age"><span data-i18n="age"></span><input name="age" readonly tabindex="-1"></label>
+    </div>
+    <label><span data-i18n="guardianName"></span><input name="guardian_name" required maxlength="100" autocomplete="name"></label>
+    <label><span data-i18n="guardianEmail"></span><input name="email" type="email" required autocomplete="email"></label>
+    <label id="pwField"><span data-i18n="newPassword"></span><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="check"><input type="checkbox" name="consent" required><span data-i18n="consent"></span></label>
+    <button class="btn primary wide" data-i18n="submitRegister"></button>
+  </form>
+  <p class="msg" role="alert"></p>
+</dialog>
+
+<dialog id="accountDlg" aria-labelledby="accTitle">
+  <button class="close" type="button" data-close data-i18n-aria="close">×</button>
+  <h2 id="accTitle" data-i18n="myAccount"></h2>
+  <dl id="details"></dl>
+</dialog>
+
+<dialog id="passwordDlg" aria-labelledby="pwTitle">
+  <button class="close" type="button" data-close data-i18n-aria="close">×</button>
+  <h2 id="pwTitle" data-i18n="setPassword"></h2>
+  <form id="passwordForm">
+    <label><span data-i18n="newPassword"></span><input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button class="btn primary wide" data-i18n="save"></button>
+  </form>
+  <p class="msg" role="alert"></p>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
