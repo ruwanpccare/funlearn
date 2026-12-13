@@ -40,7 +40,15 @@ window.FUNLEARN_I18N = {
     "errUnconfirmed": "පළමුව ඔබගේ ඊමේල් ලිපිනය තහවුරු කරන්න.",
     "errRate": "උත්සාහයන් වැඩියි. ටික වේලාවකින් නැවත උත්සාහ කරන්න.",
     "errAge": "උපන් දිනය පරීක්ෂා කරන්න (වයස 2 සිට 18 දක්වා).",
-    "errGeneric": "යම් දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න."
+    "errGeneric": "යම් දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.",
+    "learnTitle": "ඉගෙනුම් මධ්‍යස්ථානය",
+    "chooseSubject": "ඉගෙන ගැනීමට විෂයයක් තෝරන්න",
+    "subSinhala": "සිංහල",
+    "subMath": "ගණිතය",
+    "subEnglish": "ඉංග්‍රීසි",
+    "subScience": "විද්‍යාව",
+    "comingSoon": "ඉක්මනින්",
+    "home": "මුල් පිටුව"
   },
   "en": {
     "language": "Language",
@@ -83,7 +91,15 @@ window.FUNLEARN_I18N = {
     "errUnconfirmed": "Confirm your email address first.",
     "errRate": "Too many attempts. Try again shortly.",
     "errAge": "Check the date of birth (ages 2 to 18).",
-    "errGeneric": "Something went wrong. Please try again."
+    "errGeneric": "Something went wrong. Please try again.",
+    "learnTitle": "Learning centre",
+    "chooseSubject": "Choose a subject to learn",
+    "subSinhala": "Sinhala",
+    "subMath": "Mathematics",
+    "subEnglish": "English",
+    "subScience": "Science",
+    "comingSoon": "Coming soon",
+    "home": "Home"
   },
   "ta": {
     "language": "மொழி",
@@ -126,6 +142,14 @@ window.FUNLEARN_I18N = {
     "errUnconfirmed": "முதலில் மின்னஞ்சலை உறுதிப்படுத்தவும்.",
     "errRate": "அதிக முயற்சிகள். சிறிது நேரம் கழித்து முயலவும்.",
     "errAge": "பிறந்த திகதியைச் சரிபார்க்கவும் (வயது 2–18).",
-    "errGeneric": "ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயலவும்."
+    "errGeneric": "ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயலவும்.",
+    "learnTitle": "கற்றல் மையம்",
+    "chooseSubject": "கற்க ஒரு பாடத்தைத் தெரிவு செய்யுங்கள்",
+    "subSinhala": "சிங்களம்",
+    "subMath": "கணிதம்",
+    "subEnglish": "ஆங்கிலம்",
+    "subScience": "அறிவியல்",
+    "comingSoon": "விரைவில்",
+    "home": "முகப்பு"
   }
 };

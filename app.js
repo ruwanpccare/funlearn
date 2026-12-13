@@ -6,6 +6,8 @@
     ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)
     : null;
 
+  const goLearn = () => location.assign("learn.html");
+
   let lang = "si";
   try { lang = localStorage.getItem("funlearn-lang") || "si"; } catch {}
   if (!window.FUNLEARN_I18N[lang]) lang = "si";
@@ -155,7 +157,7 @@
         profile = await saveProfile(fields);
         render();
         dialog.close();
-        return toast(t("registered"));
+        return goLearn();
       }
 
       // Child details travel with the sign-up, so they survive the e-mail confirmation step.
@@ -225,12 +227,12 @@
   $("#openAccount").addEventListener("click", () => (profile ? open("#accountDlg") : openRegister(true)));
   $("#enter").addEventListener("click", () => {
     if (!user) return open("#loginDlg");
-    profile ? open("#accountDlg") : openRegister(true);
+    profile ? goLearn() : openRegister(true);
   });
   $$("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 
   /* ---------- session ---------- */
-  async function onSignedIn(sessionUser) {
+  async function onSignedIn(sessionUser, event) {
     if (loadedFor === sessionUser.id) return;
     loadedFor = sessionUser.id;
     try {
@@ -245,7 +247,8 @@
 
       if (profile) {
         $$("#loginDlg[open], #registerDlg[open]").forEach((d) => d.close());
-        toast(t("welcome").replace("{name}", profile.child_name));
+        // A fresh login goes straight to the learning page; a page reload keeps the gate.
+        if (event === "SIGNED_IN") return goLearn();
       } else {
         openRegister(true);
       }
@@ -290,7 +293,7 @@
       // Supabase calls must run outside this callback to avoid a deadlock.
       setTimeout(() => {
         if (event === "PASSWORD_RECOVERY") open("#passwordDlg");
-        if (user) onSignedIn(user);
+        if (user) onSignedIn(user, event);
         else if (event === "INITIAL_SESSION") startOneTap();
       }, 0);
     });

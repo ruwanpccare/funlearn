@@ -1,0 +1,12 @@
+body.learn{background:linear-gradient(160deg,#10285a,#1c4b8c 55%,#2d6cb5);color:#fff}
+.learn .brand{color:#fff;text-decoration:none;text-shadow:none}.learn .brand span{color:var(--gold)}
+.learn a.btn{text-decoration:none;display:inline-block}
+.learn .ghost{background:#ffffff26}
+.panel{text-shadow:none;max-width:960px;width:100%;margin:0 auto;padding:30px 18px 60px;background:none;text-align:left}
+.panel h1{font-size:clamp(1.4rem,3vw,2rem)}
+.panel p{margin:6px 0 22px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 10px 30px #0004;position:relative}
+.card .ico{font-size:2.6rem;display:block;margin-bottom:10px}
+.card b{font-size:1.15rem}
+.card small{display:block;margin-top:8px;color:#68718a}
